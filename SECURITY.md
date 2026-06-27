@@ -24,4 +24,4 @@ If you have found what appears to be a private TCO file, credential, or sensitiv
 
 ## No Private TCO Materials
 
-No file from the private TCO operating system, backofhouseos, or internal governance canon belongs in this repository. If such a file is found here, treat it as a data exposure incident and report it directly rather than opening a public issue.
+No file from the private TCO operating system or internal governance materials belongs in this repository. If such a file is found here, treat it as a data exposure incident and report it directly rather than opening a public issue.
