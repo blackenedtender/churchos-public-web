@@ -41,7 +41,7 @@ Vercel project settings:
 - No database or migration files
 - No iOS Xcode project or Swift source
 - No private TCO receipts, canon, or governance files
-- No environment variables or secrets
+- No environment variables or private credentials
 - No church member data
 
 ## Contact

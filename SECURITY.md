@@ -13,9 +13,9 @@ Do not post security issues, credentials, or sensitive information in public Git
 This repository contains only public static HTML pages. It does not contain:
 
 - Application source code
-- API keys, tokens, passwords, or secrets
+- API keys, credentials, or private access material
 - Database files or migration scripts
-- Private TCO authority files, governance documents, or operational canon
+- Private TCO authority files, governance documents, or operational materials
 - Church member data or private records
 - iOS Xcode project or Swift source files
 - Environment configuration files
