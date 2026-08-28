@@ -1,0 +1,61 @@
+/* The letter page itself. Dimensions map 1pt (US Letter, 612x792) = 1px,
+   matching coordinates extracted directly from the source PDF. */
+*{ box-sizing:border-box; }
+body.letter-body-tag{ margin:0; background:#e7e7e7; }
+
+.page{ background:#fff; color:#000; width:612px; margin:0 auto; padding:32px 36px 44px;
+  box-shadow:0 18px 40px -14px rgba(0,0,0,0.25), 0 2px 8px -2px rgba(0,0,0,0.2);
+  font-family:"Arial Narrow","Roboto Condensed",Arial,sans-serif; font-size:12px; line-height:1.34; }
+
+.doc-grid{ display:grid; grid-template-columns:100px 1fr; column-gap:10px; }
+.doc-col-left{ border-right:1px solid #111; padding-right:9px; }
+.doc-col-right{ min-width:0; }
+
+.crest{ margin:0 0 8px; }
+.crest img{ width:92px; height:auto; display:block; }
+
+.church-name{ font-family:"Times New Roman",Times,Georgia,serif; font-weight:700; font-size:20px; line-height:1.14;
+  color:#33004d; margin:4px 0 2px; }
+.church-addr{ font-family:"Times New Roman",Times,Georgia,serif; font-style:italic; font-weight:700; font-size:12px;
+  color:#ff0000; margin:0; text-align:center; }
+.lh-rule{ border:none; border-top:2px solid #00b0f0; margin:9px auto 10px; width:86%; }
+.verse{ font-family:"Times New Roman",Times,Georgia,serif; font-style:italic; font-weight:700; font-size:10px;
+  color:#00b050; text-align:center; margin:0 0 14px; }
+
+.contact{ font-family:"Times New Roman",Times,Georgia,serif; font-weight:700; font-style:italic; font-size:8px;
+  color:#000; line-height:1.5; margin-bottom:12px; }
+.tag{ margin:0 0 12px; }
+.tag img{ width:76px; height:auto; display:block; }
+.grp{ margin-bottom:11px; font-family:"Times New Roman",Times,Georgia,serif; font-weight:700; font-style:italic; }
+.grp h4{ font-size:8px; margin:0 0 2px; font-weight:700; }
+.grp.exec h4, .grp.counsel h4{ color:#0070c0; padding-bottom:2px; border-bottom:1px solid #0070c0; margin-bottom:4px; }
+.grp.pastors h4{ color:#ff0000; }
+.grp.deacons h4{ color:#4d0073; }
+.grp p{ margin:0 0 2px; font-size:7px; line-height:1.45; }
+.grp.pastors p{ color:#000; font-size:8px; }
+.grp.exec p, .grp.counsel p, .grp.deacons p{ color:#4d0073; }
+
+.dateline{ font-weight:700; margin:0 0 10px; }
+.meta{ margin:0 0 10px; }
+.meta div{ margin-bottom:2px; }
+.letter-body p{ margin:0 0 10px; }
+.salutation{ margin:0 0 10px; }
+.bold{ font-weight:700; }
+
+.signoff-label{ margin:4px 0 4px; }
+.sig-block{ margin-bottom:2px; }
+.sig-block img{ display:block; height:26px; width:auto; margin-bottom:-2px; }
+.sig-name{ margin:0 0 12px; }
+
+.print-toolbar{ max-width:612px; margin:16px auto; text-align:right; }
+.print-toolbar button{ font:inherit; font-size:0.85rem; font-weight:600; padding:0.5rem 1rem;
+  border-radius:8px; border:1px solid #b9c0c3; background:#fff; cursor:pointer; }
+
+@media print{
+  body.letter-body-tag{ background:#fff; }
+  .print-toolbar{ display:none; }
+  .page{ box-shadow:none; margin:0; }
+  .pages-all .page{ page-break-after:always; }
+  .pages-all .page:last-child{ page-break-after:auto; }
+  @page{ size:letter; margin:0; }
+}

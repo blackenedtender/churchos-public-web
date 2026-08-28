@@ -1,0 +1,42 @@
+{% macro runs_html(runs) %}{% for run in runs %}{% if run.bold %}<span class="bold">{{ run.text }}</span>{% else %}{{ run.text }}{% endif %}{% endfor %}{% endmacro %}
+
+<article class="page">
+  <div class="doc-grid">
+    <div class="doc-col-left">
+      <div class="crest"><img src="{{ url_for('static', filename='img/crest.png') }}" alt="Church crest"></div>
+      <div class="contact">{{ church.pobox }}<br>Phone: {{ church.phone }}<br>{{ church.email }}</div>
+      <div class="tag"><img src="{{ url_for('static', filename='img/admin-mark.png') }}" alt="Church Administration"></div>
+      {% for grp in roster_groups %}
+      <div class="grp {{ grp.css }}">
+        <h4>{{ grp.title }}</h4>
+        {% for name in grp.names %}<p>{{ name }}</p>{% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="doc-col-right">
+      <p class="church-name">{{ church.name }}</p>
+      <p class="church-addr">{{ church.address }}</p>
+      <hr class="lh-rule">
+      <p class="verse">{{ church.verse }}</p>
+      <div class="letter-body">
+        <p class="dateline">{{ event.dateline }}</p>
+        <div class="meta">
+          <div>From: <span class="bold">{{ church.name }}</span></div>
+          <div>To:  {{ recipient.name }}</div>
+          <div><span class="bold">{{ subject_label }}: Invitation</span></div>
+        </div>
+        <p class="salutation">{{ recipient.salutation }}</p>
+        {% for para in paragraphs %}<p>{{ runs_html(para) }}</p>{% endfor %}
+        <p class="signoff-label">{{ closing_label }}</p>
+        <div class="sig-block">
+          <img src="{{ url_for('static', filename='img/sig-1.png') }}" alt="Signature">
+          <p class="sig-name">{{ event.sig1 }}</p>
+        </div>
+        <div class="sig-block">
+          <img src="{{ url_for('static', filename='img/sig-2.png') }}" alt="Signature">
+          <p class="sig-name">{{ event.sig2 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

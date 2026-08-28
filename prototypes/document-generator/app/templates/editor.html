@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anniversary Invitation Merge</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="rail-head">
+      <p class="rail-eyebrow">ChurchOS · Document Generator</p>
+      <h1 class="rail-title">Anniversary Invitation Merge</h1>
+      <p class="rail-sub">Letterhead, roster, and event data live server-side in Python
+        (<code>merge/render.py</code>) and are merged per recipient into a letter and a
+        matching #10 envelope. Edits here save to <code>data/state.json</code> and reload
+        the preview from the server.</p>
+      <p class="save-flag" id="save-flag">Saved</p>
+    </div>
+
+    <div class="section">
+      <p class="section-title">Letterhead</p>
+      <div class="field"><label for="f-church">Church name</label><input type="text" id="f-church" value="{{ state.church.name }}"></div>
+      <div class="field"><label for="f-churchfr">Church name (used in French body copy)</label><input type="text" id="f-churchfr" value="{{ state.church.name_fr }}"></div>
+      <div class="field"><label for="f-addr">Address</label><input type="text" id="f-addr" value="{{ state.church.address }}"></div>
+      <div class="row2">
+        <div class="field"><label for="f-pobox">PO Box line</label><input type="text" id="f-pobox" value="{{ state.church.pobox }}"></div>
+        <div class="field"><label for="f-phone">Phone</label><input type="text" id="f-phone" value="{{ state.church.phone }}"></div>
+      </div>
+      <div class="field"><label for="f-email">E-mail</label><input type="text" id="f-email" value="{{ state.church.email }}"></div>
+      <div class="field"><label for="f-verse">Header verse</label><input type="text" id="f-verse" value="{{ state.church.verse }}"></div>
+    </div>
+
+    <div class="section">
+      <p class="section-title">Roster (reused on every letter)</p>
+      <div class="field"><label for="f-pastors">Pastors</label><textarea id="f-pastors">{{ state.roster.pastors }}</textarea></div>
+      <div class="field"><label for="f-board">Executive board</label><textarea id="f-board">{{ state.roster.board }}</textarea></div>
+      <div class="field"><label for="f-counselors">Counselors</label><textarea id="f-counselors">{{ state.roster.counselors }}</textarea></div>
+      <div class="field"><label for="f-deacons">Deacons</label><textarea id="f-deacons">{{ state.roster.deacons }}</textarea></div>
+    </div>
+
+    <div class="section">
+      <p class="section-title">Event record</p>
+      <div class="field"><label for="f-dateline">Letter dateline</label><input type="text" id="f-dateline" value="{{ state.event.dateline }}"></div>
+      <div class="field"><label for="f-themeen">Theme — English</label><input type="text" id="f-themeen" value="{{ state.event.theme_en }}"></div>
+      <div class="field"><label for="f-themefr">Theme — French</label><input type="text" id="f-themefr" value="{{ state.event.theme_fr }}"></div>
+      <div class="field"><label for="f-ref">Scripture reference</label><input type="text" id="f-ref" value="{{ state.event.ref }}"></div>
+      <div class="row2">
+        <div class="field"><label for="f-start">Week begins</label><input type="date" id="f-start" value="{{ state.event.start }}"></div>
+        <div class="field"><label for="f-nightend">Nightly services end</label><input type="date" id="f-nightend" value="{{ state.event.nightend }}"></div>
+      </div>
+      <div class="hint">"Nightly services end" is only spoken aloud in the French letter — the English one runs the week straight through to anniversary Sunday.</div>
+      <div class="row2">
+        <div class="field"><label for="f-nighttime">Nightly hours</label><input type="text" id="f-nighttime" value="{{ state.event.night_hours }}"></div>
+        <div class="field"><label for="f-climaxtime">Anniversary time</label><input type="text" id="f-climaxtime" value="{{ state.event.climax_time }}"></div>
+      </div>
+      <div class="field"><label for="f-closing">Anniversary Sunday</label><input type="date" id="f-closing" value="{{ state.event.closing }}"></div>
+      <div class="field"><label for="f-preacher">Guest preacher</label><input type="text" id="f-preacher" value="{{ state.event.preacher }}"></div>
+      <div class="row2">
+        <div class="field"><label for="f-sig1">Signer 1</label><input type="text" id="f-sig1" value="{{ state.event.sig1 }}"></div>
+        <div class="field"><label for="f-sig2">Signer 2</label><input type="text" id="f-sig2" value="{{ state.event.sig2 }}"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-title">Recipients<span id="recip-count"></span></p>
+      <div class="recip-list" id="recip-list"></div>
+      <button class="btn" id="add-recip" type="button">+ Add recipient</button>
+
+      <details class="bulk-add">
+        <summary>Bulk add from a pasted list</summary>
+        <p class="hint">One name or filename per line — e.g. "Rev. Okonkwo" or a
+          whole path/filename like "invitation letter for 15 anniversary - Bishop Ramirez.pdf".
+          Language and salutation are a best-effort guess (defaults to English, or French if the
+          line contains "french") — check them after adding.</p>
+        <textarea id="bulk-input" placeholder="Paste names or filenames, one per line…"></textarea>
+        <button class="btn" id="bulk-add" type="button">Add all</button>
+      </details>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-bar">
+      <div class="doctype-tabs" role="tablist" aria-label="Document type">
+        <button type="button" class="doctype-tab active" data-type="letter">Letter</button>
+        <button type="button" class="doctype-tab" data-type="envelope">Envelope</button>
+      </div>
+      <div class="nav">
+        <button id="prev" type="button" aria-label="Previous recipient">‹</button>
+        <span class="nav-count" id="nav-count">1 of 2</span>
+        <button id="next" type="button" aria-label="Next recipient">›</button>
+      </div>
+      <div class="spacer"></div>
+      <a class="btn ghost" id="dl-docx" href="#">Download .docx</a>
+      <a class="btn ghost" id="print-one" href="#" target="_blank" rel="noopener">Print this letter</a>
+      <a class="btn primary" id="print-all" href="#" target="_blank" rel="noopener">Print all (<span id="print-all-n">2</span>)</a>
+    </div>
+    <div class="preview-wrap">
+      <iframe id="preview" title="Document preview"></iframe>
+    </div>
+  </main>
+</div>
+
+<script>window.INITIAL_STATE = {{ state | tojson }};</script>
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>

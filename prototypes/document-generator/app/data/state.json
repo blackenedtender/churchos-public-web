@@ -1,0 +1,35 @@
+{
+  "church": {
+    "name": "Grace Harbor Community Church",
+    "name_fr": "l'Église Communautaire Grace Harbor",
+    "address": "12 Harbor View Lane, Millbrook, Connecticut 06905",
+    "pobox": "PO Box 4821, Millbrook, CT 06905",
+    "phone": "(203) 555-0148",
+    "email": "info@graceharbor.example",
+    "verse": "I can do everything through him who gives me strength. (Philippians 4:13)"
+  },
+  "roster": {
+    "pastors": "Marcus Deveaux\nRenee Toussaint\nDaniel Okafor\nSimone Laurent",
+    "board": "Rev. Marcus Deveaux: President\nRev. Renee Toussaint, Rev. Daniel Okafor: Assistants Treasurer\nBrother Andre Fontaine: Treasurer\nBrother Julien Marchetti: Public relation\nBrother Pierre-Louis Vasquez: Attendance Ministry\nBrother Samuel Okonjo",
+    "counselors": "Rev. Simone Laurent\nBrother Horace Whitfield\nBrother Gerard Beaumont, Rev. Claude Renner",
+    "deacons": "Gerard Beaumont\nAugustin Whitfield\nFrancine Marchetti\nPierre-Louis Okonjo Beaumont-Marc"
+  },
+  "event": {
+    "dateline": "Millbrook, October 27, 2025",
+    "theme_en": "Marching Toward the Future with Our Eyes Fixed on Jesus",
+    "theme_fr": "En marche vers l'avenir avec les yeux fixés sur Jésus",
+    "ref": "Hebrews 12:1-2",
+    "start": "2025-11-23",
+    "nightend": "2025-11-29",
+    "night_hours": "7h à 10h",
+    "climax_time": "10h30 am",
+    "closing": "2025-11-30",
+    "preacher": "Michael Renard",
+    "sig1": "Rev. Marcus Deveaux, Senior Pastor",
+    "sig2": "Sister Renee Toussaint, Secretary"
+  },
+  "recipients": [
+    { "name": "Rev. Daniel Okonkwo", "salutation": "Dear Rev. Okonkwo,", "lang": "en", "address": "" },
+    { "name": "Rev. Étienne Marchand", "salutation": "Cher Pasteur Marchand,", "lang": "fr", "address": "" }
+  ]
+}

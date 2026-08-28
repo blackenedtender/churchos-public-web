@@ -1,0 +1,18 @@
+<div class="envelope">
+  <div class="return-block">
+    <img src="{{ url_for('static', filename='img/crest.png') }}" alt="Church crest">
+    <div class="return-text">
+      <div class="name">{{ church.name }}</div>
+      <div class="addr">{{ church.address }}</div>
+      <div class="contact">{{ church.pobox }}</div>
+    </div>
+  </div>
+  <div class="delivery-block">
+    <p class="name">{{ recipient.name }}</p>
+    {% if recipient.address %}
+      <p class="addr-line">{{ recipient.address }}</p>
+    {% else %}
+      <p class="addr-missing">(mailing address not set)</p>
+    {% endif %}
+  </div>
+</div>
