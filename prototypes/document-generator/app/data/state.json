@@ -1,7 +1,7 @@
 {
   "church": {
-    "name": "FSBFMC",
-    "name_fr": "FSBFMC",
+    "name": "French Speaking Bethany Free Methodist Church",
+    "name_fr": "Eglise Méthodiste Libre d’Expression Française Béthanie",
     "address": "",
     "pobox": "",
     "phone": "",
@@ -15,6 +15,7 @@
     "deacons": ""
   },
   "event": {
+    "occasion": "invitation",
     "dateline": "",
     "theme_en": "",
     "theme_fr": "",
@@ -29,6 +30,11 @@
     "sig2": ""
   },
   "recipients": [
-    { "name": "", "salutation": "", "lang": "en", "address": "" }
+    {
+      "name": "",
+      "salutation": "",
+      "lang": "en",
+      "address": ""
+    }
   ]
 }

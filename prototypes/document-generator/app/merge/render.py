@@ -105,6 +105,88 @@ def body_fr(event: dict) -> list[list[dict]]:
     ]
 
 
+def body_en_moisson(event: dict) -> list[list[dict]]:
+    """Harvest (Moisson) service welcome/invitation — a distinct occasion
+    from the revival-week invitation above: one Sunday, a stewardship
+    theme, no nightly services. Structurally modeled on a real FSBFMC
+    Moisson bulletin's welcome address (greeting, thanksgiving, guest
+    preacher, closing blessing) but written occasion-neutral — no names,
+    dates, or attendee details carried over from that source.
+    """
+    day = format_date(event["closing"], "en")
+    return [
+        _runs(
+            "With grateful hearts, we write on behalf of ",
+            _bold(event["church"]),
+            "."
+        ),
+        _runs(
+            "We are pleased to invite you to join us for our Harvest (Moisson) Service, "
+            "to be held on ",
+            _bold(day),
+            ", under the theme:",
+        ),
+        _runs("“", _bold(event["theme_en"]), f"” ({event['ref_display']})"),
+        _runs(
+            "This is a time of thanksgiving, when we come together as a church family "
+            "to celebrate God's provision over the past year and bring our offerings before Him."
+        ),
+        _runs(
+            _bold(f"Our guest preacher for this service will be Pastor {event['preacher']}"),
+            ", and we look forward to a time of worship, fellowship, and the Word of God.",
+        ),
+        _runs(
+            "We would be honored by your presence, as well as that of your members and friends, "
+            "as together we give thanks for God's faithfulness."
+        ),
+        _runs(
+            "Awaiting the joy of celebrating this harvest season with you, we extend our "
+            "warmest Christian greetings."
+        ),
+    ]
+
+
+def body_fr_moisson(event: dict) -> list[list[dict]]:
+    day = format_date(event["closing"], "fr")
+    return [
+        _runs(
+            "C'est avec un cœur reconnaissant que nous vous écrivons au nom de ",
+            _bold(event["church_fr"]),
+            ".",
+        ),
+        _runs(
+            "Nous avons le plaisir de vous inviter à notre Fête de la Moisson, qui aura lieu le ",
+            _bold(day),
+            ", sous le thème :",
+        ),
+        _runs(_bold(f"« {event['theme_fr']} » ({event['ref_display']})")),
+        _runs(
+            "C'est un temps d'action de grâce, où nous nous rassemblons en famille d'église "
+            "pour célébrer la provision de Dieu au cours de l'année écoulée et présenter nos "
+            "offrandes devant Lui."
+        ),
+        _runs(
+            _bold(f"Notre prédicateur invité pour ce service sera le Pasteur {event['preacher']}"),
+            ", et nous attendons avec joie un temps d'adoration, de communion fraternelle "
+            "et de la Parole de Dieu.",
+        ),
+        _runs(
+            "Nous serions honorés de votre présence, ainsi que celle de vos membres et amis, "
+            "afin que nous puissions ensemble rendre grâce pour la fidélité de Dieu."
+        ),
+        _runs(
+            "Dans l'attente de célébrer cette saison de moisson avec vous, nous vous adressons "
+            "nos salutations chrétiennes les plus chaleureuses."
+        ),
+    ]
+
+
+OCCASIONS = {
+    "invitation": {"label": "Anniversary / revival week", "body_en": body_en, "body_fr": body_fr},
+    "moisson": {"label": "Harvest (Moisson) service", "body_en": body_en_moisson, "body_fr": body_fr_moisson},
+}
+
+
 def roster_groups(roster: dict) -> list[dict]:
     def lines(key: str) -> list[str]:
         return [line.strip() for line in roster.get(key, "").splitlines() if line.strip()]
@@ -129,8 +211,9 @@ def build_letter_context(state: dict, recipient: dict) -> dict:
     event["church_fr"] = church["name_fr"]
     event["ref_display"] = event["ref"].replace("-", "‑")
 
+    occasion = OCCASIONS.get(event.get("occasion", "invitation"), OCCASIONS["invitation"])
     is_fr = recipient["lang"] == "fr"
-    paragraphs = body_fr(event) if is_fr else body_en(event)
+    paragraphs = occasion["body_fr"](event) if is_fr else occasion["body_en"](event)
 
     return {
         "church": church,

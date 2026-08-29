@@ -11,7 +11,7 @@
   var fieldIds = [
     "church", "churchfr", "addr", "pobox", "phone", "email", "verse",
     "pastors", "board", "counselors", "deacons",
-    "dateline", "themeen", "themefr", "ref", "start", "nightend",
+    "occasion", "dateline", "themeen", "themefr", "ref", "start", "nightend",
     "nighttime", "climaxtime", "closing", "preacher", "sig1", "sig2"
   ];
   var TITLE_WORDS = ["Rev.", "Bishop", "Dr.", "Doctor", "Pastor", "Sister", "Brother",
@@ -41,6 +41,7 @@
         deacons: $("f-deacons").value
       },
       event: {
+        occasion: $("f-occasion").value,
         dateline: $("f-dateline").value,
         theme_en: $("f-themeen").value,
         theme_fr: $("f-themefr").value,

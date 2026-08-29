@@ -66,6 +66,15 @@
 
     <div class="section">
       <p class="section-title">Event record</p>
+      <div class="field">
+        <label for="f-occasion">Occasion</label>
+        <select id="f-occasion">
+          {% for key, o in occasions.items() %}
+          <option value="{{ key }}" {% if state.event.occasion == key %}selected{% endif %}>{{ o.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="hint">Changes which letter body is generated — the fields below feed either one. "Week begins" / "Nightly..." fields aren't used by the Harvest (Moisson) body, which is a single-day service.</div>
       <div class="field"><label for="f-dateline">Letter dateline</label><input type="text" id="f-dateline" value="{{ state.event.dateline }}"></div>
       <div class="field"><label for="f-themeen">Theme — English</label><input type="text" id="f-themeen" value="{{ state.event.theme_en }}"></div>
       <div class="field"><label for="f-themefr">Theme — French</label><input type="text" id="f-themefr" value="{{ state.event.theme_fr }}"></div>

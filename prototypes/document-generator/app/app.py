@@ -40,7 +40,7 @@ from flask_login import LoginManager, current_user, login_required, login_user, 
 from werkzeug.security import check_password_hash
 
 from models import Document, User, db
-from merge.render import build_envelope_context, build_letter_context
+from merge.render import OCCASIONS, build_envelope_context, build_letter_context
 from merge.docx_export import letter_docx_bytes
 from merge.pdf_export import LibreOfficeNotFound, docx_bytes_to_pdf_bytes
 
@@ -80,7 +80,7 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {"pool_pre_ping": True}
 
 def db_is_durable() -> bool:
     """False when we're on the SQLite fallback — data can vanish on the next cold start."""
-    return app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:")
+    return not app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite:")
 
 
 # SECRET_KEY signs session cookies. On Vercel this MUST be a real, fixed env
@@ -194,6 +194,7 @@ def editor():
         state=doc.data,
         document=doc,
         documents=documents,
+        occasions=OCCASIONS,
         db_is_durable=db_is_durable(),
         session_key_is_configured=session_key_is_configured(),
     )
