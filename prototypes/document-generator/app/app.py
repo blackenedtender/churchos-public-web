@@ -18,6 +18,7 @@ Routes:
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from flask import Flask, Response, abort, jsonify, render_template, request, send_file
@@ -31,6 +32,11 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "state.json"
 
 app = Flask(__name__)
+
+
+def is_preview_runtime() -> bool:
+    """Return whether this request is running on Vercel's ephemeral filesystem."""
+    return os.environ.get("VERCEL") == "1"
 
 
 def load_state() -> dict:
@@ -55,7 +61,9 @@ def _recipient(state: dict, index: int) -> dict:
 
 @app.get("/")
 def editor():
-    return render_template("editor.html", state=load_state())
+    return render_template(
+        "editor.html", state=load_state(), preview_read_only=is_preview_runtime()
+    )
 
 
 @app.get("/api/state")
@@ -65,6 +73,11 @@ def get_state():
 
 @app.post("/api/state")
 def post_state():
+    if is_preview_runtime():
+        return jsonify({
+            "ok": False,
+            "error": "This Vercel preview uses read-only demo data; changes are not persisted.",
+        }), 409
     state = request.get_json(force=True, silent=False)
     if not isinstance(state, dict):
         abort(400, description="Expected a JSON object.")

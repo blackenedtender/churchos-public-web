@@ -18,6 +18,7 @@
     "Deacon", "Diacr", "Maestro", "Reverend"];
 
   var state = window.INITIAL_STATE;
+  var demoReadOnly = window.DEMO_READ_ONLY === true;
   state.recipients.forEach(function (r) { if (r.address === undefined) r.address = ""; });
   var active = 0;
   var docType = "letter"; // "letter" | "envelope"
@@ -78,6 +79,10 @@
   }
 
   function scheduleSave() {
+    if (demoReadOnly) {
+      $("save-flag").textContent = "Preview mode — demo data is read-only";
+      return;
+    }
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(function () { saveState(); }, 350);
   }
@@ -279,4 +284,10 @@
 
   renderRecipients();
   updateNav();
+  if (demoReadOnly) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll(".rail input, .rail textarea, .rail select, .rail button"),
+      function (control) { control.disabled = true; }
+    );
+  }
 })();

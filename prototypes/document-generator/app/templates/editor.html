@@ -14,9 +14,10 @@
       <h1 class="rail-title">Anniversary Invitation Merge</h1>
       <p class="rail-sub">Letterhead, roster, and event data live server-side in Python
         (<code>merge/render.py</code>) and are merged per recipient into a letter and a
-        matching #10 envelope. Edits here save to <code>data/state.json</code> and reload
-        the preview from the server.</p>
-      <p class="save-flag" id="save-flag">Saved</p>
+        matching #10 envelope.{% if preview_read_only %} This Vercel preview uses synthetic,
+        read-only demo data; changes are intentionally not saved.{% else %} Edits here save to
+        <code>data/state.json</code> and reload the preview from the server.{% endif %}</p>
+      <p class="save-flag" id="save-flag">{% if preview_read_only %}Preview mode — demo data is read-only{% else %}Saved{% endif %}</p>
     </div>
 
     <div class="section">
@@ -102,7 +103,10 @@
   </main>
 </div>
 
-<script>window.INITIAL_STATE = {{ state | tojson }};</script>
+<script>
+window.INITIAL_STATE = {{ state | tojson }};
+window.DEMO_READ_ONLY = {{ preview_read_only | tojson }};
+</script>
 <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
 </body>
 </html>

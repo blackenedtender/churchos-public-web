@@ -1,35 +1,35 @@
 {
   "church": {
-    "name": "Grace Harbor Community Church",
-    "name_fr": "l'Église Communautaire Grace Harbor",
-    "address": "12 Harbor View Lane, Millbrook, Connecticut 06905",
-    "pobox": "PO Box 4821, Millbrook, CT 06905",
+    "name": "ChurchOS Demo Community Church",
+    "name_fr": "l'Église communautaire de démonstration ChurchOS",
+    "address": "100 Example Avenue, Demo City, CT 00000",
+    "pobox": "PO Box 100, Demo City, CT 00000",
     "phone": "(203) 555-0148",
-    "email": "info@graceharbor.example",
+    "email": "hello@churchos-demo.example",
     "verse": "I can do everything through him who gives me strength. (Philippians 4:13)"
   },
   "roster": {
-    "pastors": "Marcus Deveaux\nRenee Toussaint\nDaniel Okafor\nSimone Laurent",
-    "board": "Rev. Marcus Deveaux: President\nRev. Renee Toussaint, Rev. Daniel Okafor: Assistants Treasurer\nBrother Andre Fontaine: Treasurer\nBrother Julien Marchetti: Public relation\nBrother Pierre-Louis Vasquez: Attendance Ministry\nBrother Samuel Okonjo",
-    "counselors": "Rev. Simone Laurent\nBrother Horace Whitfield\nBrother Gerard Beaumont, Rev. Claude Renner",
-    "deacons": "Gerard Beaumont\nAugustin Whitfield\nFrancine Marchetti\nPierre-Louis Okonjo Beaumont-Marc"
+    "pastors": "Rev. Avery Demo\nRev. Morgan Sample",
+    "board": "Rev. Avery Demo: President\nSister Morgan Sample: Treasurer",
+    "counselors": "Brother Jordan Example\nSister Taylor Placeholder",
+    "deacons": "Alex Test\nCasey Mock"
   },
   "event": {
-    "dateline": "Millbrook, October 27, 2025",
-    "theme_en": "Marching Toward the Future with Our Eyes Fixed on Jesus",
-    "theme_fr": "En marche vers l'avenir avec les yeux fixés sur Jésus",
+    "dateline": "Demo City, October 27, 2025",
+    "theme_en": "A Sample Celebration of Community",
+    "theme_fr": "Une célébration communautaire de démonstration",
     "ref": "Hebrews 12:1-2",
     "start": "2025-11-23",
     "nightend": "2025-11-29",
     "night_hours": "7h à 10h",
     "climax_time": "10h30 am",
     "closing": "2025-11-30",
-    "preacher": "Michael Renard",
-    "sig1": "Rev. Marcus Deveaux, Senior Pastor",
-    "sig2": "Sister Renee Toussaint, Secretary"
+    "preacher": "Rev. Avery Demo",
+    "sig1": "Rev. Avery Demo, Senior Pastor",
+    "sig2": "Sister Morgan Sample, Secretary"
   },
   "recipients": [
-    { "name": "Rev. Daniel Okonkwo", "salutation": "Dear Rev. Okonkwo,", "lang": "en", "address": "" },
-    { "name": "Rev. Étienne Marchand", "salutation": "Cher Pasteur Marchand,", "lang": "fr", "address": "" }
+    { "name": "Rev. Jordan Example", "salutation": "Dear Rev. Example,", "lang": "en", "address": "" },
+    { "name": "Pasteure Camille Démo", "salutation": "Chère Pasteure Démo,", "lang": "fr", "address": "" }
   ]
 }
