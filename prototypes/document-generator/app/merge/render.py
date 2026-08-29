@@ -35,14 +35,9 @@ def body_en(event: dict) -> list[list[dict]]:
     climax = format_date(event["closing"], "en")
     return [
         _runs(
-            "Fifteen years have flowed like a river of grace. Fifteen years in which the Lord has "
-            "guided our steps, wiped away our tears, and filled our hearts with joy. Today, we pause "
-            "to say: Thus far the Lord has helped us!"
-        ),
-        _runs(
-            "It is with great joy and profound gratitude that we announce the celebration of the 15th "
-            f"anniversary of {event['church']}. Fifteen years of worship, service, and testimony to the "
-            "unfailing faithfulness of our God."
+            "With joy and gratitude, we write to share an invitation from ",
+            _bold(event["church"]),
+            "."
         ),
         _runs(
             "We are delighted to invite you to join us for a week of spiritual celebration to be held from ",
@@ -51,21 +46,20 @@ def body_en(event: dict) -> list[list[dict]]:
         ),
         _runs("“", _bold(event["theme_en"]), f"” ({event['ref_display']})"),
         _runs(
-            "Throughout this blessed week, different preachers will proclaim the Word of God, "
-            "strengthening our faith and leading us in joyful worship, praise, testimonies, and fellowship."
+            "Throughout this week, different preachers will proclaim the Word of God, "
+            "strengthening our faith and leading us in worship, praise, testimonies, and fellowship."
         ),
         _runs(
             _bold(f"On {climax}, at {event['climax_time']}"),
-            f", the highlight of this celebration, we will have the great honor of welcoming Pastor "
-            f"{event['preacher']} as our guest preacher to deliver the anniversary message.",
+            f", we will have the honor of welcoming Pastor "
+            f"{event['preacher']} as our guest preacher.",
         ),
         _runs(
-            "We would be deeply honored by your presence, as well as that of your members and friends, "
-            "so that together we may lift our voices in worship, psalmody, and adoration to the One who "
-            "has brought us this far and who leads us with hope into the future."
+            "We would be honored by your presence, as well as that of your members and friends, "
+            "so that together we may lift our voices in worship, praise, and thanksgiving."
         ),
         _runs(
-            "Awaiting the joy of sharing these moments of grace and thanksgiving with you, we extend our "
+            "Awaiting the joy of sharing these moments with you, we extend our "
             "warmest Christian greetings and pray that the Lord will continue to bless and keep you in "
             "His service."
         ),
@@ -78,42 +72,35 @@ def body_fr(event: dict) -> list[list[dict]]:
     climax = format_date(event["closing"], "fr")
     return [
         _runs(
-            "Avec une immense joie et une profonde gratitude, nous venons partager avec vous une "
-            "nouvelle qui réjouit nos cœurs : ",
+            "Avec joie et gratitude, nous vous écrivons au nom de ",
             _bold(event["church_fr"]),
-            " fête ses quinze ans d'existence. Quinze années de grâce, de fidélité "
-            "divine, de combats et de victoires, mais surtout de bénédictions qui témoignent "
-            "de la main puissante de notre Dieu.",
+            " pour partager une invitation.",
         ),
         _runs(
-            "À cette occasion, nous avons l'honneur et le privilège de vous inviter à une "
-            "grande semaine de célébration spirituelle qui se déroulera ",
+            "Nous avons l’honneur de vous inviter à une "
+            "semaine de célébration spirituelle qui se déroulera ",
             _bold(f"du {week_start} au {night_end}"),
-            f", tous les soirs de {event['night_hours']}, sous le thème :",
+            f", tous les soirs de {event['night_hours']}, sous le thème :",
         ),
         _runs(_bold(f"« {event['theme_fr']} » ({event['ref_display']})")),
         _runs(
-            "Pendant toute cette semaine de réjouissance, plusieurs prédicateurs viendront "
-            "proclamer la Parole de Dieu pour édifier son peuple et nourrir notre foi. Louanges, "
-            "adoration, témoignages et communion fraternelle seront au rendez-vous, pour la gloire "
-            "du Seigneur."
+            "Pendant cette semaine, plusieurs prédicateurs viendront "
+            "proclamer la Parole de Dieu pour nourrir notre foi. Louanges, "
+            "adoration, témoignages et communion fraternelle seront au rendez-vous."
         ),
         _runs(
-            f"Le {climax}, à {event['climax_time']}, jour solennel de l'anniversaire, nous aurons "
-            "l'immense joie d'accueillir comme prédicateur principal le ",
+            f"Le {climax}, à {event['climax_time']}, nous aurons "
+            "la joie d’accueillir comme prédicateur principal le ",
             _bold(f"Pasteur {event['preacher']},"),
-            " qui apportera le message central de cette célébration.",
+            " qui apportera le message de cette célébration.",
         ),
         _runs(
-            "Chers frères et sœurs, nous serions profondément honorés de votre "
-            "présence, ainsi que celle de vos membres et amis, afin que nous puissions ensemble "
-            "élever nos voix, psalmodier, louer et adorer Celui qui nous a conduits jusqu'ici et "
-            "qui nous projette vers l'avenir avec espérance."
+            "Nous serions honorés de votre présence, ainsi que celle de vos membres et amis, "
+            "afin que nous puissions ensemble adorer et rendre grâce."
         ),
         _runs(
-            "Dans l'attente de vivre avec vous ces moments empreints de grâce et de joie, nous vous "
-            "adressons nos salutations les plus fraternelles, et nous prions que le Seigneur continue de "
-            "vous bénir et de vous garder dans son service."
+            "Dans l’attente de partager ces moments avec vous, nous vous "
+            "adressons nos salutations fraternelles, et prions que le Seigneur bénisse votre ministère."
         ),
     ]
 

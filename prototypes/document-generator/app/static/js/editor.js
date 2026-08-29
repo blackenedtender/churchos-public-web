@@ -18,7 +18,6 @@
     "Deacon", "Diacr", "Maestro", "Reverend"];
 
   var state = window.INITIAL_STATE;
-  var demoReadOnly = window.DEMO_READ_ONLY === true;
   state.recipients.forEach(function (r) { if (r.address === undefined) r.address = ""; });
   var active = 0;
   var docType = "letter"; // "letter" | "envelope"
@@ -79,10 +78,6 @@
   }
 
   function scheduleSave() {
-    if (demoReadOnly) {
-      $("save-flag").textContent = "Preview mode — demo data is read-only";
-      return;
-    }
     if (saveTimer) clearTimeout(saveTimer);
     saveTimer = setTimeout(function () { saveState(); }, 350);
   }
@@ -282,12 +277,28 @@
   $("print-all").addEventListener("click", guardedClick);
   $("dl-docx").addEventListener("click", guardedClick);
 
+  // --- Draft switcher -----------------------------------------------
+  var docSwitch = $("doc-switch");
+  if (docSwitch) {
+    docSwitch.addEventListener("change", function () {
+      window.location.href = "/?doc=" + encodeURIComponent(docSwitch.value);
+    });
+  }
+  var newDocBtn = $("new-doc");
+  if (newDocBtn) {
+    newDocBtn.addEventListener("click", function () {
+      var name = window.prompt("Name this draft:", "Untitled draft");
+      if (name === null) return;
+      fetch("/documents/new", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name }),
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (r) { window.location.href = "/?doc=" + r.id; });
+    });
+  }
+
   renderRecipients();
   updateNav();
-  if (demoReadOnly) {
-    Array.prototype.forEach.call(
-      document.querySelectorAll(".rail input, .rail textarea, .rail select, .rail button"),
-      function (control) { control.disabled = true; }
-    );
-  }
 })();

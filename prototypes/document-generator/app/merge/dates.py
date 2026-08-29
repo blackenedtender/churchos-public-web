@@ -33,7 +33,12 @@ def format_date(iso_date: str, lang: str, *, no_year: bool = False, day_only: bo
 
     English: "Sunday, November 30th, 2025" (or without the year: "Sunday, November 23rd").
     French: "dimanche 30 novembre 2025" (or day-only: "dimanche 23").
+
+    A blank date is a real, expected state for a fresh staff-entry draft —
+    return a plain placeholder instead of crashing the whole letter.
     """
+    if not iso_date:
+        return "(date not set)" if lang == "en" else "(date non définie)"
     d = datetime.date.fromisoformat(iso_date)
     if lang == "en":
         weekday = EN_WEEKDAYS[d.weekday()]
