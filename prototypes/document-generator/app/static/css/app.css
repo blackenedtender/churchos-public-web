@@ -1,6 +1,6 @@
 :root{
-  --bg:#eef1f2; --bg-panel:#ffffff; --bg-field:#f5f7f7; --ink:#1f2937; --ink-soft:#5b6472;
-  --border:#d7dee1; --accent:#0768a3; --accent-ink:#ffffff; --shadow:rgba(20,30,32,0.18);
+  --bg:#f6f1e8; --bg-panel:#fffdf8; --bg-field:#f8f3e9; --ink:#251a32; --ink-soft:#6c5d70;
+  --border:#dfd1b6; --accent:#5a1f45; --accent-ink:#ffffff; --shadow:rgba(53,29,43,0.18);
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -21,8 +21,8 @@ body{ margin:0; background:var(--bg); color:var(--ink); font-family:"Public Sans
 .rail{ width:336px; flex:0 0 336px; background:var(--bg-panel); border-right:1px solid var(--border);
   padding:1.5rem 1.25rem 3rem; overflow-y:auto; max-height:100vh; position:sticky; top:0; }
 .rail-head{ margin-bottom:1.5rem; }
-.rail-eyebrow{ font-size:0.68rem; letter-spacing:0.09em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 0.35rem; }
-.rail-title{ font-size:1.3rem; font-weight:700; margin:0 0 0.4rem; letter-spacing:-0.01em; }
+.rail-eyebrow{ font-size:0.68rem; letter-spacing:0.15em; text-transform:uppercase; color:#9a6b25; font-weight:700; margin:0 0 0.35rem; }
+.rail-title{ font-family:Georgia,"Times New Roman",serif; font-size:1.48rem; font-weight:700; margin:0 0 0.4rem; letter-spacing:-0.02em; color:#5a1f45; }
 .rail-sub{ font-size:0.81rem; color:var(--ink-soft); line-height:1.5; margin:0; }
 
 .section{ margin-top:1.75rem; padding-top:1.5rem; border-top:1px solid var(--border); }
