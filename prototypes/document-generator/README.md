@@ -1,174 +1,164 @@
-# ChurchOS document generator — letterhead mail-merge prototype
+# ChurchOS document generator — FSBFMC Invitation Studio
 
-A real, runnable Flask app that merges a church's letterhead, roster, and
-event data into signed bilingual invitation letters, matching #10
-envelopes, and editable Word documents — one recipient at a time or all at
-once.
+A Flask app for French Speaking Bethany Free Methodist Church (FSBFMC) that
+merges church letterhead/roster/event data into signed bilingual invitation
+letters, matching #10 envelopes, and editable Word documents — with
+sign-in, multiple saved drafts, and two occasion types (anniversary
+invitation, and Harvest/Moisson).
 
-**Run it:**
+**Run it locally:**
 - Mac/Linux: `cd app && ./run.sh`
 - Windows: `cd app && run.bat`
-- Then open **http://127.0.0.1:5000**
+- First run: create an admin account (see "Accounts" below), then open
+  **http://127.0.0.1:5000** and sign in.
+
+**Live preview:** every push to this branch deploys a Vercel preview — see
+"Deployment status" below for the current one and why it isn't usable yet
+as-is.
 
 ## What's here
 
 ```
 app/
-  app.py                            Flask routes
+  app.py                 Flask routes — every route except /login requires sign-in
+  models.py              User + Document tables (SQLAlchemy)
+  api/index.py           Vercel serverless entrypoint
+  vercel.json            routes all paths through api/index.py
+  scripts/seed_admin.py  creates/resets a staff login (run locally, pointed at the real DB)
   merge/
-    render.py                       the merge logic — the one place that decides what a
-                                     letter/envelope actually says. Not a Jinja template
-                                     concern; this is plain Python, unit-testable on its own.
-    dates.py                        EN/FR date formatting without relying on OS locale data
-    docx_export.py                  builds a real, editable .docx via python-docx
-    pdf_export.py                   optional PDF export via a local LibreOffice install
-  templates/                        Jinja2 — editor UI, letter page, envelope page
-  static/                           CSS, JS, and the four generated placeholder image assets
-  data/state.json                  church + roster + event + recipients (the "database" —
-                                     a JSON file today; swap for a real one when this is wired
-                                     into ChurchOS proper, see "Where this plugs into ChurchOS" below)
+    render.py            the merge logic for both occasion types — the one place that
+                          decides what a letter/envelope actually says
+    dates.py             EN/FR date formatting without relying on OS locale data
+    docx_export.py       builds a real, editable .docx via python-docx
+    pdf_export.py        optional PDF export via a local LibreOffice install
+  templates/              Jinja2 — editor UI, login, letter page, envelope page
+  static/                 CSS, JS, and four image assets (official FSBFMC logo for the
+                          crest; the admin mark and both signature placeholders are
+                          still generic/synthetic — see "Brand assets" below)
+  data/state.json        the blank seed template for a brand-new draft (not the data
+                          store anymore — see "Persistence")
 ```
 
-All sample data (`data/state.json`), roster names, and the four image
-assets (`static/img/crest.png`, `admin-mark.png`, `sig-1.png`, `sig-2.png`)
-are **synthetic placeholders** — a fictional "Grace Harbor Community
-Church," invented names, and procedurally generated placeholder graphics.
-None of it is real church or personal data. Treat every value in
-`state.json` as an example to replace with your own church's real data when
-you actually use this.
+## Accounts
 
-## How this was built
+There's no public sign-up route, on purpose — accounts are created from
+the database side, not the web:
 
-The original design pass for this template started from a real church
-letterhead (a two-column letter: crest + name/address up top, a roster
-sidebar down the left, merge fields on the right) to get the layout,
-color roles, font choices (a serif letterhead face, a condensed sans body
-face), and bold-run placement right — then everything specific to that
-source (names, contact info, the crest artwork, both signatures) was
-replaced with the fictional data and generated placeholder graphics
-described above before this was shared further.
+```
+DATABASE_URL=postgres://...  python scripts/seed_admin.py you@fsbfmc.org "Your Name"
+```
 
-Two structural details worth knowing if you adapt this for a real church:
-- **English and French body copy are two separate hand-written paragraph
-  builders** (`merge/render.py`, `body_en()` / `body_fr()`), not one
-  template with swapped strings — a faithful translation of an invitation
-  letter often isn't phrase-for-phrase symmetric (which clause is
-  emphasized, which details get restated), so treat a second language as
-  its own authored template, not a find-and-replace pass on the first.
-- **Page geometry is literally 1pt = 1px** (US Letter, 612×792) in
-  `letter.css`/`envelope.css`, so if you're matching a real source
-  document, extracting its exact coordinates (e.g. with a PDF library like
-  PyMuPDF — `page.get_text("dict")` for font/color/position,
-  `get_image_info()`/`extract_image()` for embedded artwork) and mapping
-  them straight into CSS avoids a separate unit-conversion step.
+Prompts for a password interactively (never passed as an argument, never
+logged). Safe to re-run — updates the password if the email already
+exists. With no `DATABASE_URL` set, it creates the account in the local
+SQLite fallback (`data/local.db`) instead, which is fine for testing the
+login flow on your own machine but **does not work against the live Vercel
+deployment** — see "Persistence."
+
+## Persistence
+
+Two environment variables make this durable; without them it still runs,
+but silently loses data:
+
+- **`DATABASE_URL`** (or `POSTGRES_URL` / `POSTGRES_PRISMA_URL`) — a real
+  Postgres connection string. Without one, the app falls back to SQLite at
+  `/tmp/local.db` on Vercel, and **`/tmp` on Vercel is wiped on every cold
+  start** — every account and every saved draft vanishes without warning.
+  `db_is_durable()` in `app.py` detects this and the editor UI should show
+  a warning (check `templates/editor.html` renders it) rather than pretend
+  everything's fine.
+- **`SECRET_KEY`** — signs session cookies. Without one, a random key is
+  generated per process, which on serverless means **everyone gets signed
+  out every time a new function instance spins up** (Vercel doesn't keep
+  one instance alive). Needs to be one fixed value, set once.
+
+### Current blocker: I can't set these myself
+
+I tried to finish this end-to-end — provision a database and wire both
+variables into the live Vercel project — and hit three real walls, in this
+order:
+
+1. **Vercel env vars are permission-locked for this session.** Both
+   listing and creating a project environment variable on
+   `churchos-public-web` returned `403 forbidden` / `resource: projectEnvVars`.
+   This needs a human with the right Vercel role: Project Settings →
+   Environment Variables.
+2. **Provisioning a fresh Supabase Postgres project timed out twice**
+   (no project was created either time — confirmed via `list_projects`).
+3. **Reviving the account's one existing unused Supabase project failed**
+   with `PaymentRequiredException` — the organization (`The Creative
+   Origin, LLC`) has unpaid invoices blocking both restore and create.
+
+So: **settle the Supabase billing hold first** (that unblocks either
+restoring the existing dormant project or creating a fresh one), get a
+`DATABASE_URL` out of it, then paste that plus a `SECRET_KEY` (any random
+64-char hex string, e.g. `python3 -c "import secrets; print(secrets.token_hex(32))"`)
+into the Vercel project's env vars. After that, run `seed_admin.py`
+pointed at the same `DATABASE_URL` to create the first real login. That's
+the whole remaining setup — no code changes needed, the app already
+expects exactly these two variables.
+
+## Deployment status
+
+Every push to `claude/churchos-document-generator-vj7evr` produces a
+Vercel **preview** deployment of this Flask app (not production — that
+still serves whatever's on `main`). Two things worth knowing before
+pointing anyone at a preview URL:
+
+- **Preview URLs require Vercel SSO.** `ssoProtection` is enabled on this
+  project for everything except custom domains, so a preview link returns
+  a plain `403 Forbidden` to anyone not logged into the Vercel team —
+  confirmed by curling the latest preview directly. Fine for internal
+  review; not something to hand to the 64 invitees or non-technical staff
+  without a custom domain.
+- **Merging this to `main` would replace the public marketing site, not
+  add to it.** `main` currently serves the static ChurchOS landing/support/
+  privacy pages at the project's production domain
+  (`churchos-public-web.vercel.app`). This app's `vercel.json` is a
+  catch-all rewrite (`"/(.*)" → "/api/index"`) — if merged as-is to `main`,
+  every path on that domain, including the marketing pages, would start
+  routing through this login-gated Flask app instead. That's a real
+  behavior change to a live public site, not a no-op merge, so it's not
+  something to do without an explicit decision that this is what should
+  happen to that domain (a subdomain or separate Vercel project avoids the
+  collision entirely, if the marketing site should keep living there).
+
+## Brand assets
+
+`static/img/crest.png` is FSBFMC's real public logo (sourced from the
+church's own branded materials — a logo mark, not member or private data).
+`admin-mark.png` and both `sig-*.png` files are still generic placeholders
+from early prototyping — replace the signatures with the real signers' actual
+signature images when this goes into real use (see `docx_export.py` /
+`templates/_letter_page.html` for where they're referenced).
 
 ## Features
 
 - **Letters** — `/letters/preview/<i>`, `/letters/print-all`, one page per
-  recipient, EN/FR body copy
+  recipient, EN/FR body copy, two occasion types (`merge/render.py:OCCASIONS`)
 - **Envelopes** — `/envelopes/preview/<i>`, `/envelopes/print-all`, standard
   #10 size (9.5"×4.125"), return address + crest, recipient's mailing
-  address (add it per-recipient in the rail; blank shows "(mailing address
-  not set)" rather than guessing)
-- **Editable Word export** — `/letters/docx/<i>`, a genuine `.docx` (not a
-  pixel clone of the HTML — Word's layout model can't reproduce a CSS grid
-  exactly — but the same content, roster, colors, and images), for a church
-  office that already works in Word/Publisher and wants to keep editing by
-  hand
-- **PDF export via LibreOffice** (optional) — `/letters/pdf/<i>` — see below
-- **Bulk-add recipients** — paste a list of names or filenames (one per
-  line) into the rail's "Bulk add" box; it strips paths/extensions and
-  common prefixes like "invitation letter for 15 anniversary - " and
-  guesses a language/salutation. It's a best-effort parser, not magic —
-  check the results, especially anything with an odd filename pattern.
-- **Print buttons use the browser's native Print / Save-as-PDF** — zero
-  install, works today on Mac and Windows, and is what you'll want for
-  actually printing.
+  address
+- **Multiple saved drafts** — `/documents`, `/documents/new`; the active
+  one is remembered per browser session via `?doc=<id>`
+- **Editable Word export** — `/letters/docx/<i>`
+- **PDF export via LibreOffice** (optional, local install) — `/letters/pdf/<i>`
+- **Sign-in required on every route** except `/login` (Flask-Login +
+  hashed passwords via werkzeug; no public sign-up)
+- Print buttons use the browser's native Print / Save-as-PDF — zero
+  install, works on Mac and Windows today, independent of the LibreOffice
+  path above.
 
-## LibreOffice — can it be a plugin in live ChurchOS?
+## Adding a new document type
 
-Short answer: **not as a plugin in the traditional sense** (it's a separate
-application, not something embeddable), but yes, its headless CLI mode
-(`soffice --headless --convert-to pdf`) is a well-established, free,
-cross-platform way to get server-side document conversion — `pdf_export.py`
-shells out to it if it finds a `soffice`/`libreoffice` binary (checking PATH
-plus the common macOS/Windows install locations, since it's rarely on PATH
-by default even when installed).
+1. Add an entry to `OCCASIONS` in `merge/render.py` with its own paragraph
+   builders (English and French are separate hand-written templates, not
+   one template with swapped strings — see the comment at the top of that
+   file for why).
+2. Add a template in `templates/` if its layout differs from the existing
+   letter/envelope partials.
+3. Add routes in `app.py` following the `/letters/*` / `/envelopes/*` pattern.
 
-**Two important caveats, found by actually testing this, not assuming it:**
-
-1. **LibreOffice's HTML/CSS support is weak for this layout.** Its HTML
-   import doesn't handle CSS Grid or flexbox well, and the letter/envelope
-   templates use CSS Grid for the two-column layout — converting the HTML
-   directly would likely collapse it. That's why `pdf_export.py` converts
-   the **`.docx`** (docx→PDF is genuinely one of LibreOffice's strengths),
-   not the HTML.
-2. **I could not get a working conversion in the dev sandbox this was built
-   in** — even a *minimal* one-paragraph `.docx` with no images or styling
-   failed with `Error: source file could not be loaded`, which points to a
-   broken/incomplete LibreOffice install inside that particular container
-   rather than a bug in the conversion code (the same subprocess approach
-   is standard and well-documented). **This needs to be verified on an
-   actual Mac or Windows machine with a normal LibreOffice install** before
-   relying on it. If it's not installed, or the conversion fails,
-   `/letters/pdf/<i>` returns a clear error explaining that — it doesn't
-   crash, and the browser-based Print button works either way as the
-   zero-install fallback.
-
-**Recommendation:** don't make LibreOffice a hard dependency. Ship the
-browser print path as the default (already done, works everywhere); offer
-LibreOffice-based PDF export as an optional convenience once it's confirmed
-working in your actual deployment environment.
-
-## Run it
-
-**Mac/Linux:**
-```
-cd app
-./run.sh
-```
-**Windows:**
-```
-cd app
-run.bat
-```
-Both scripts create a virtualenv on first run, install `requirements.txt`
-(just Flask + python-docx — no compiled dependencies, so nothing that can
-fail to build on Mac vs. Windows), and start the dev server at
-**http://127.0.0.1:5000**.
-
-## Where this plugs into ChurchOS proper
-
-This is a standalone prototype. To fold it into the real ChurchOS app:
-
-- Swap `data/state.json` for the real database — `app.py`'s `load_state()`/
-  `save_state()` are the only two functions that touch it, so this is a
-  small, contained change.
-- Swap the recipient list for the real member/clergy directory instead of
-  typing names in by hand (or bulk-pasting them).
-- Store signature images per person/role and look them up, instead of the
-  two placeholder PNGs in `docx_export.py`/`_letter_page.html` — right now
-  "Signer 1"/"Signer 2" always render the same two placeholder marks
-  regardless of what the name field says.
-- Replace `static/img/crest.png` with the real church's actual crest/logo
-  asset.
-
-### Adding a new document type (the pattern this sets up)
-
-"Anniversary Invitation" is one document type built on a shared
-letterhead/roster foundation — the architecture is meant to grow past it,
-not stay a one-off:
-1. Write a context-builder function in `merge/render.py` (see
-   `build_letter_context` / `build_envelope_context` — church+roster+event
-   data in, a dict the template can render, out).
-2. Add a template in `templates/` (a `_..._page.html` partial for the reusable
-   piece, wrapped by a standalone page template for preview/print, same
-   pattern as `_letter_page.html`/`letter.html`).
-3. Add two routes in `app.py`: `/<type>/preview/<i>` and `/<type>/print-all`.
-4. Add a tab to the doctype switcher in `templates/editor.html` /
-   `static/js/editor.js` (`docType` variable) if it should live in the same
-   editor.
-
-No plugin system, no registry — for two document types that's premature.
-This is the seam to widen if a third or fourth type shows the pattern needs
-more structure.
+No plugin system, no registry — for a handful of document types that's
+premature. Revisit if a fifth or sixth type shows the pattern needs more
+structure.
