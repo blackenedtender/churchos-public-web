@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ recipient.name }} — Envelope</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/envelope.css') }}">
+</head>
+<body class="envelope-body-tag">
+  {% if not autoprint %}
+  <div class="print-toolbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+  {% endif %}
+  {% include "_envelope_page.html" %}
+  {% if autoprint %}
+  <script>window.addEventListener("load", function(){ window.print(); });</script>
+  {% endif %}
+</body>
+</html>

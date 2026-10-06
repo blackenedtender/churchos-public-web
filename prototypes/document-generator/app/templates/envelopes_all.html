@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>All envelopes ({{ envelopes|length }})</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/envelope.css') }}">
+</head>
+<body class="envelope-body-tag">
+  {% if not autoprint %}
+  <div class="print-toolbar"><button onclick="window.print()">Print all / Save as PDF</button></div>
+  {% endif %}
+  <div class="envelopes-all">
+    {% for env in envelopes %}
+      {% with church=env.church, recipient=env.recipient %}
+        {% include "_envelope_page.html" %}
+      {% endwith %}
+    {% endfor %}
+  </div>
+  {% if autoprint %}
+  <script>window.addEventListener("load", function(){ window.print(); });</script>
+  {% endif %}
+</body>
+</html>

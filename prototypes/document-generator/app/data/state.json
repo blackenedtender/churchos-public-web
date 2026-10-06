@@ -1,0 +1,40 @@
+{
+  "church": {
+    "name": "French Speaking Bethany Free Methodist Church",
+    "name_fr": "Eglise Méthodiste Libre d’Expression Française Béthanie",
+    "address": "",
+    "pobox": "",
+    "phone": "",
+    "email": "",
+    "verse": ""
+  },
+  "roster": {
+    "pastors": "",
+    "board": "",
+    "counselors": "",
+    "deacons": ""
+  },
+  "event": {
+    "occasion": "invitation",
+    "dateline": "",
+    "theme_en": "",
+    "theme_fr": "",
+    "ref": "",
+    "start": "",
+    "nightend": "",
+    "night_hours": "",
+    "climax_time": "",
+    "closing": "",
+    "preacher": "",
+    "sig1": "",
+    "sig2": ""
+  },
+  "recipients": [
+    {
+      "name": "",
+      "salutation": "",
+      "lang": "en",
+      "address": ""
+    }
+  ]
+}

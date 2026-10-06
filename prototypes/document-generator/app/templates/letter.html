@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ 'fr' if recipient.lang == 'fr' else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ recipient.name }} — Invitation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/letter.css') }}">
+</head>
+<body class="letter-body-tag">
+  {% if not autoprint %}
+  <div class="print-toolbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+  {% endif %}
+  {% include "_letter_page.html" %}
+  {% if autoprint %}
+  <script>window.addEventListener("load", function(){ window.print(); });</script>
+  {% endif %}
+</body>
+</html>

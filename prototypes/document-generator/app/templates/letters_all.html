@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>All invitations ({{ letters|length }})</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/letter.css') }}">
+</head>
+<body class="letter-body-tag">
+  {% if not autoprint %}
+  <div class="print-toolbar"><button onclick="window.print()">Print all / Save as PDF</button></div>
+  {% endif %}
+  <div class="pages-all">
+    {% for letter in letters %}
+      {% with church=letter.church, roster_groups=letter.roster_groups, event=letter.event,
+              recipient=letter.recipient, subject_label=letter.subject_label,
+              closing_label=letter.closing_label, paragraphs=letter.paragraphs %}
+        {% include "_letter_page.html" %}
+      {% endwith %}
+    {% endfor %}
+  </div>
+  {% if autoprint %}
+  <script>window.addEventListener("load", function(){ window.print(); });</script>
+  {% endif %}
+</body>
+</html>
